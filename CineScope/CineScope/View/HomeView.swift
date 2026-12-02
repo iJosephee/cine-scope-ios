@@ -30,12 +30,13 @@ struct HomeView: View {
                         .ignoresSafeArea(edges: .top)
                 }
                 Spacer()
-                if !carouselMovies.isEmpty {
+                /*if !carouselMovies.isEmpty {
                     MovieCarouselView(movies: carouselMovies)
                         .frame(width: 300, height: 40)
                         .background(.red)
                         .clipShape(.capsule)
-                }
+                }*/
+                MovieCardView(movie: featuredMovie!)
             }
         }
     }
