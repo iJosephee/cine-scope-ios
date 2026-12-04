@@ -18,35 +18,25 @@ struct HomeView: View {
     }
     
     var body: some View {
-        VStack {
-            if movieCatalog.isEmpty {
-                Text("No movies yet")
-            } else {
-                if let featuredMovie = featuredMovie {
-                    FeaturedMovieView(movie: featuredMovie)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 300)
-                        .clipped()
-                        .ignoresSafeArea(edges: .top)
+        NavigationStack {
+            ScrollView(.vertical) {
+                LazyVStack {
+                    if movieCatalog.isEmpty {
+                        Text("No movies yet")
+                    } else {
+                        if let featuredMovie = featuredMovie {
+                            FeaturedMovieView(movie: featuredMovie)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 300)
+                                .clipped()
+                        }
+                        if !carouselMovies.isEmpty {
+                            MovieCarouselView(movies: carouselMovies)
+                                .frame(height: 300)
+                        }
+                    }
                 }
-                Spacer()
-                /*if !carouselMovies.isEmpty {
-                    MovieCarouselView(movies: carouselMovies)
-                        .frame(width: 300, height: 40)
-                        .background(.red)
-                        .clipShape(.capsule)
-                }*/
-                MovieCardView(movie: featuredMovie!)
             }
-        }
-    }
-}
-
-struct MovieCarouselView: View {
-    var movies: [Movie]
-    var body: some View {
-        ForEach(movies) { movie in
-            Text(movie.title)
         }
     }
 }
