@@ -14,4 +14,5 @@ struct Movie: Identifiable {
     let releaseDate: Date?
     let genres: [Genre]
     let poster: URL?
+    let backdrop: URL?
 }
