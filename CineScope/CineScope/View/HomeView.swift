@@ -21,7 +21,8 @@ struct HomeView: View {
         ScrollView(.vertical) {
             LazyVStack {
                 if movieCatalog.isEmpty {
-                    Text("No movies yet")
+                    Text("No hay películas disponibles")
+                        .containerRelativeFrame(.vertical)
                 } else {
                     if let featuredMovie = featuredMovie {
                         FeaturedMovieView(movie: featuredMovie)
