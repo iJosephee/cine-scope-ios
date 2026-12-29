@@ -18,22 +18,20 @@ struct HomeView: View {
     }
     
     var body: some View {
-        NavigationStack {
-            ScrollView(.vertical) {
-                LazyVStack {
-                    if movieCatalog.isEmpty {
-                        Text("No movies yet")
-                    } else {
-                        if let featuredMovie = featuredMovie {
-                            FeaturedMovieView(movie: featuredMovie)
-                                .frame(maxWidth: .infinity)
-                                .frame(height: 300)
-                                .clipped()
-                        }
-                        if !carouselMovies.isEmpty {
-                            MovieCarouselView(movies: carouselMovies)
-                                .frame(height: 300)
-                        }
+        ScrollView(.vertical) {
+            LazyVStack {
+                if movieCatalog.isEmpty {
+                    Text("No movies yet")
+                } else {
+                    if let featuredMovie = featuredMovie {
+                        FeaturedMovieView(movie: featuredMovie)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 300)
+                            .clipped()
+                    }
+                    if !carouselMovies.isEmpty {
+                        MovieCarouselView(movies: carouselMovies)
+                            .frame(height: 300)
                     }
                 }
             }

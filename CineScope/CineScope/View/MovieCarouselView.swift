@@ -17,6 +17,7 @@ struct MovieCarouselView: View {
                         MovieDetailView(movie: movie)
                     } label: {
                         MovieCardView(movie: movie)
+                            .aspectRatio(2/3, contentMode: .fit)
                     }
                 }
             }

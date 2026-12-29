@@ -27,10 +27,9 @@ struct MovieCardView: View {
                         EmptyView()
                     }
                 }
-                .frame(width: 200, height: 300)
             }
         }
-        .frame(width: 200, height: 300)
+        .aspectRatio(2/3, contentMode: .fit)
         .clipped()
     }
 }
